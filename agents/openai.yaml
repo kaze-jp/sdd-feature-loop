@@ -1,0 +1,7 @@
+interface:
+  display_name: "SDD Feature Loop"
+  short_description: "Evidence-gated feature delivery from ticket to PR"
+  default_prompt: "Use $sdd-feature-loop to harden this feature request and drive it through independent reviews, TDD implementation, and PR readiness."
+
+policy:
+  allow_implicit_invocation: true
