@@ -28,6 +28,7 @@ REQUIRED_FILES = (
     "assets/feature/reviews/post-conformance.md",
     "assets/feature/reviews/post-quality-risk.md",
     "assets/feature/reviews/approvals.md",
+    "tests/scenarios.md",
     ".github/workflows/validate.yml",
 )
 
@@ -125,6 +126,8 @@ def validate_feature_template(root: Path) -> List[str]:
     progress_text = _read(root / "progress.md")
     if "| Status | Evidence |" in tests_text:
         errors.append("tests.md must not mix mutable execution results into approved design")
+    if re.search(r"\bstatus\b", tests_text, flags=re.IGNORECASE):
+        errors.append("tests.md must not own mutable execution status")
     if "- [ ]" in tasks_text or "- [x]" in tasks_text:
         errors.append("tasks.md must not mix mutable progress into approved design")
     if "| Status | Evidence |" not in evidence_text:

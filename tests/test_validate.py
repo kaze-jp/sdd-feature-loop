@@ -69,6 +69,7 @@ class ValidateSkillTests(unittest.TestCase):
         progress = (TEMPLATE_ROOT / "progress.md").read_text(encoding="utf-8")
 
         self.assertNotIn("| Status | Evidence |", tests_text)
+        self.assertNotIn("status", tests_text.lower())
         self.assertNotIn("- [ ]", tasks_text)
         self.assertIn("| Status | Evidence |", evidence)
         self.assertIn("| Task ID | Status |", progress)
@@ -96,6 +97,18 @@ class ValidateSkillTests(unittest.TestCase):
         self.assertIsNotNone(re.search(pattern, "Run /plan before implementation."))
         self.assertIsNotNone(re.search(pattern, "Run `/tasks` next."))
         self.assertIsNone(re.search(pattern, "Read assets/feature/plan.md."))
+
+    def test_behavioral_scenarios_record_baseline_and_application_results(self) -> None:
+        scenarios = (ROOT / "tests" / "scenarios.md").read_text(encoding="utf-8")
+
+        for heading in (
+            "Baseline without split-artifact guidance",
+            "Split-artifact guidance",
+            "Execution-state separation",
+            "Legacy combined-record migration",
+        ):
+            with self.subTest(heading=heading):
+                self.assertIn(heading, scenarios)
 
     def test_template_validator_rejects_missing_exact_revision_field(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

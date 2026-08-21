@@ -140,7 +140,7 @@ python3 -m unittest discover -s tests -v
 python3 scripts/validate.py .
 ```
 
-The validator checks Skill metadata, ordered workflow stages, gate fields, STOP semantics, project-neutral language, linked resources, Codex metadata, README coverage, and licensing. The invalid fixture proves that incomplete Skills are rejected.
+The validator checks Skill metadata, ordered workflow stages, split artifact and approval contracts, gate fields, STOP semantics, project-neutral language, linked resources, Codex metadata, README coverage, and licensing. `tests/scenarios.md` records fresh-context baseline and application checks; the invalid fixture proves that incomplete Skills are rejected.
 
 ## License
 

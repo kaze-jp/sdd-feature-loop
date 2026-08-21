@@ -98,7 +98,7 @@ Record actual verification status and evidence in `evidence.md`, not in the appr
 
 ## 5A. Docs Review: Traceability
 
-Dispatch an independent reviewer with `spec.md`, `plan.md`, `tests.md`, and `tasks.md`. Verify that every acceptance criterion and risk control maps to an ordered plan step, harness, environment, owner, status, task, and observable definition of done. Do not provide the Engineering and Execution review or an expected verdict.
+Dispatch an independent reviewer with `spec.md`, `plan.md`, `tests.md`, and `tasks.md`. Verify that every acceptance criterion and risk control maps to an ordered plan step, planned harness, environment, owner, required evidence, task, and observable definition of done. Do not provide the Engineering and Execution review or an expected verdict.
 
 Persist the result in `reviews/docs-traceability.md` with the SHA-256 of every reviewed artifact and a separate checklist result for `plan.md`, `tests.md`, and `tasks.md`.
 

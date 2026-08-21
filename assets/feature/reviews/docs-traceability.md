@@ -17,7 +17,7 @@ Evidence:
 
 Checklist:
 - PASS | FAIL — `plan.md`: every acceptance criterion maps to an ordered implementation step
-- PASS | FAIL — `tests.md`: every acceptance criterion and risk maps to a harness, environment, owner, and status
+- PASS | FAIL — `tests.md`: every acceptance criterion and risk maps to a planned harness, environment, owner, and required evidence
 - PASS | FAIL — `tasks.md`: every task has an observable definition of done and mapped harness
 - PASS | FAIL — cross-artifact traceability and approved `spec.md` revision
 
