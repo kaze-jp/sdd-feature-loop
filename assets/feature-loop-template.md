@@ -1,88 +1,30 @@
-# Feature Loop Record
+# Feature Loop Artifact Layout
 
-Copy this file only when the project has no equivalent template. Adapt names and locations to project instructions.
+Use this default only when the target project has no equivalent convention. Project instructions may select another location while preserving separate, reviewable artifacts.
 
-## Ticket Hardening
+Create one directory per feature:
 
-- Goal:
-- Non-goals:
-- Acceptance criteria:
-  - AC-1:
-- Affected surfaces:
-- Harness:
-  - AC-1 → command, test, or manual QA:
-- Risk tier: low | medium | high
-- Environment boundaries:
-- Stop conditions:
-- Decision owners:
+```text
+docs/features/YYYY-MM-DD-<slug>/
+├── spec.md
+├── plan.md
+├── tests.md
+├── tasks.md
+├── decisions.md
+├── evidence.md
+├── progress.md
+└── reviews/
+    ├── spec-product.md
+    ├── spec-engineering-risk.md
+    ├── docs-traceability.md
+    ├── docs-engineering-risk.md
+    ├── post-conformance.md
+    ├── post-quality-risk.md
+    └── approvals.md
+```
 
-## Specification
+Copy the corresponding files from [`assets/feature/`](feature/). Do not combine `spec.md`, `plan.md`, `tests.md`, or `tasks.md`: each artifact has its own approval state and review boundary. Keep those four approved design artifacts stable during implementation; record executed checks in `evidence.md` and task status in `progress.md`.
 
-- Background and user outcome:
-- User-visible behavior:
-- System boundaries:
-- Control flow:
-- Data flow and integrity invariants:
-- Permissions and security-sensitive behavior:
-- Failure modes and edge cases:
-- Acceptance criteria:
-- Verification strategy:
-- Manual QA:
-- Rollout or migration:
-- Rollback or recovery:
-- Approval status and approver:
+Review records and approval events are append-only audit evidence. Every review round identifies each source document by the SHA-256 of its exact UTF-8 bytes and uses the Gate Output Contract. Never overwrite a prior round or approval event after a fix loop. Record explicit approval separately in `reviews/approvals.md`, so approval metadata cannot change the reviewed revision.
 
-## Verification Matrix
-
-| ID | Acceptance criterion or risk control | Harness | Environment | Owner | Status | Evidence |
-| --- | --- | --- | --- | --- | --- | --- |
-| AC-1 |  |  |  |  | planned |  |
-
-Allowed statuses: `planned`, `pass`, `fail`, `blocked`, `not-run`, or a project-defined equivalent with the same meaning.
-
-## Plan
-
-1. Ordered change:
-2. File or component boundary:
-3. Sequence constraint:
-4. Recovery consideration:
-
-## Tests
-
-- AC-1 Red evidence:
-- AC-1 Green evidence:
-- Regression or integration coverage:
-- Manual-only verification and reason:
-
-## Tasks
-
-- [ ] Task 1 — acceptance criteria, harness, and observable definition of done
-
-## Gate Review
-
-Verdict: OK | FAIL | STOP
-
-Evidence:
--
-
-Checklist:
-- PASS | FAIL — criterion and evidence
-
-Blocking findings:
-- none
-
-Open questions:
-- none
-
-## PR Readiness
-
-- Behavior-change summary:
-- Non-goals:
-- Acceptance criteria and status:
-- Commands and results:
-- Manual or later-environment QA, owner, and status:
-- Rollout and recovery:
-- Known limitations:
-- Deferred follow-ups:
-- Review-ready: yes | no
-- Release-ready: yes | no
+Existing combined feature records remain read-only historical evidence. For an active feature, split the current sections into the new files before the next gate, retain the old record at its original path, record the migration in `decisions.md`, and do not invent approvals or reviews that were not actually performed.

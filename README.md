@@ -10,14 +10,44 @@ It is framework-neutral and command-runner-neutral. The target repository's `AGE
 2. Specify
 3. Independent Spec Review A: product and behavior
 4. Independent Spec Review B: engineering and risk
-5. Plan, Tests, and Tasks
-6. Docs Fix Loop
-7. TDD Implementation
-8. Independent Post-Implementation Review A: conformance
-9. Independent Post-Implementation Review B: quality and risk
-10. PR Readiness
+5. Separate Plan, Tests, and Tasks artifacts
+6. Independent Docs Review A: traceability
+7. Independent Docs Review B: engineering and execution
+8. Docs Fix Loop
+9. TDD Implementation
+10. Freeze the authorized implementation commit
+11. Independent Post-Implementation Review A: conformance
+12. Independent Post-Implementation Review B: quality and risk
+13. PR Readiness
 
 Every review returns `Verdict`, `Evidence`, `Checklist`, `Blocking findings`, and `Open questions`. Unrun checks are never reported as passed.
+
+## Default artifact layout
+
+When a target project has no stronger convention, the Skill creates one reviewable directory per feature:
+
+```text
+docs/features/YYYY-MM-DD-<slug>/
+├── spec.md
+├── plan.md
+├── tests.md
+├── tasks.md
+├── decisions.md
+├── evidence.md
+├── progress.md
+└── reviews/
+    ├── spec-product.md
+    ├── spec-engineering-risk.md
+    ├── docs-traceability.md
+    ├── docs-engineering-risk.md
+    ├── post-conformance.md
+    ├── post-quality-risk.md
+    └── approvals.md
+```
+
+The four core documents have independent approval state in `reviews/approvals.md`. Reviews identify each document by the SHA-256 of its exact UTF-8 bytes; approval is stored outside the reviewed document to avoid changing that revision. Actual test results go to `evidence.md`, and task execution status goes to `progress.md`, so normal implementation does not invalidate the approved designs. Review rounds and approval events are append-only, so correction loops do not erase earlier evidence. Projects may override the directory location in `AGENTS.md`, while preserving separate artifacts and review boundaries.
+
+Completed legacy combined records remain read-only. Split an active legacy record before its next gate, retain the original, document the migration in `decisions.md`, and review the new document hashes without inventing historical approvals.
 
 ## Installation
 
@@ -69,7 +99,7 @@ The Skill first discovers applicable project instructions and local workflow ass
 
 ## Multi-agent requirements
 
-The two Spec reviews and two Post-Implementation reviews must be independent:
+The two Spec reviews, two Docs reviews, and two Post-Implementation reviews must each be independent:
 
 - Preferred: two isolated subagents dispatched from the same source artifacts.
 - Acceptable: two fresh Codex tasks, each receiving the same artifacts and only its assigned review focus.
@@ -110,7 +140,7 @@ python3 -m unittest discover -s tests -v
 python3 scripts/validate.py .
 ```
 
-The validator checks Skill metadata, ordered workflow stages, gate fields, STOP semantics, project-neutral language, linked resources, Codex metadata, README coverage, and licensing. The invalid fixture proves that incomplete Skills are rejected.
+The validator checks Skill metadata, ordered workflow stages, split artifact and approval contracts, gate fields, STOP semantics, project-neutral language, linked resources, Codex metadata, README coverage, and licensing. `tests/scenarios.md` records fresh-context baseline and application checks; the invalid fixture proves that incomplete Skills are rejected.
 
 ## License
 
