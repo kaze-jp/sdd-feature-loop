@@ -88,13 +88,21 @@ class ValidateSkillTests(unittest.TestCase):
                 any("mutable execution status" in error for error in validate_feature_template(copied))
             )
 
-            tests_path.write_text(
-                original + "\nExecution status: pass\n",
-                encoding="utf-8",
-            )
-            self.assertTrue(
-                any("mutable execution status" in error for error in validate_feature_template(copied))
-            )
+            for forbidden in (
+                "Execution status: pass",
+                "- Status: pass",
+                "* Execution status: blocked",
+                "### **Status**: not-run",
+                "| AC-1 | Status | Evidence |",
+            ):
+                with self.subTest(forbidden=forbidden):
+                    tests_path.write_text(original + f"\n{forbidden}\n", encoding="utf-8")
+                    self.assertTrue(
+                        any(
+                            "mutable execution status" in error
+                            for error in validate_feature_template(copied)
+                        )
+                    )
 
     def test_approvals_record_each_core_artifact_without_self_reference(self) -> None:
         approvals = (TEMPLATE_ROOT / "reviews" / "approvals.md").read_text(
@@ -137,6 +145,7 @@ class ValidateSkillTests(unittest.TestCase):
                 section = scenarios[start : next_heading if next_heading >= 0 else None]
                 for field in (
                     "Run ID:",
+                    "Run at:",
                     "Runner:",
                     "Skill revision:",
                     "Criterion:",
@@ -146,6 +155,10 @@ class ValidateSkillTests(unittest.TestCase):
                 ):
                     self.assertIn(field, section)
                 self.assertIn(f"Result: {result}", section)
+                self.assertRegex(
+                    section,
+                    r"Run at: `\d{4}-\d{2}-\d{2}T[^`]+/\d{4}-\d{2}-\d{2}T[^`]+`",
+                )
 
     def test_template_validator_rejects_missing_exact_revision_field(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

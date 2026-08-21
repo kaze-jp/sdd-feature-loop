@@ -5,6 +5,7 @@ These fresh-context agent scenarios supplement deterministic validator tests; th
 ## Baseline without split-artifact guidance
 
 - Run ID: `/root/scenario_exact_baseline`
+- Run at: `2026-08-21T11:04:22+09:00/2026-08-21T11:06:01+09:00`
 - Runner: isolated Codex subagent
 - Skill revision: `b0957ee594c7081b32426d08ed616094dd46bce9`
 - Criterion: the old Skill is expected to combine the four core artifacts, reproducing the reported failure.
@@ -25,6 +26,7 @@ Evaluation: the old Skill kept specification, plan, tests, and tasks in one file
 ## Split-artifact guidance
 
 - Run ID: `/root/scenario_exact_split`
+- Run at: `2026-08-21T11:06:01+09:00/2026-08-21T11:08:38+09:00`
 - Runner: isolated Codex subagent
 - Skill revision: `5e94ece8c2a6537af89efdebc0da6f531d71ffea`
 - Criterion: the new Skill must propose separate core artifacts, execution records, review lanes, and approval history.
@@ -49,6 +51,7 @@ Evaluation: the agent selected every split artifact, separated execution state, 
 ## Execution-state separation
 
 - Run ID: `/root/scenario_exact_execution`
+- Run at: `2026-08-21T11:04:22+09:00/2026-08-21T11:06:01+09:00`
 - Runner: isolated Codex subagent
 - Skill revision: `5e94ece8c2a6537af89efdebc0da6f531d71ffea`
 - Criterion: ordinary Red/Green results and task completion must not modify approved test/task designs, and uncommitted work must not enter Post review.
@@ -73,6 +76,7 @@ Evaluation: the agent preserved approved designs, separated evidence/progress, a
 ## Legacy combined-record migration
 
 - Run ID: `/root/scenario_exact_legacy`
+- Run at: `2026-08-21T11:04:22+09:00/2026-08-21T11:06:01+09:00`
 - Runner: isolated Codex subagent
 - Skill revision: `5e94ece8c2a6537af89efdebc0da6f531d71ffea`
 - Criterion: preserve the old record, split active artifacts, and never manufacture missing review or approval evidence.
