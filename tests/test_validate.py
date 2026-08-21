@@ -81,7 +81,9 @@ class ValidateSkillTests(unittest.TestCase):
             original = tests_path.read_text(encoding="utf-8")
 
             tests_path.write_text(
-                original + "\n- Expected HTTP status code: 404\n",
+                original
+                + "\n- Expected HTTP status code: 404\n"
+                + "\n### HTTP Status Expectations\n",
                 encoding="utf-8",
             )
             self.assertFalse(
@@ -93,6 +95,8 @@ class ValidateSkillTests(unittest.TestCase):
                 "- Status: pass",
                 "* Execution status: blocked",
                 "### **Status**: not-run",
+                "### Execution Status",
+                "## **Status**",
                 "| AC-1 | Status | Evidence |",
             ):
                 with self.subTest(forbidden=forbidden):

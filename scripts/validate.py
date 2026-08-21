@@ -128,7 +128,8 @@ def validate_feature_template(root: Path) -> List[str]:
         errors.append("tests.md must not mix mutable execution results into approved design")
     mutable_status = re.compile(
         r"(?im)(?:"
-        r"^\s*(?:(?:[-*+]|#{1,6})\s+)?(?:\*\*|__)?(?:execution\s+)?status(?:\*\*|__)?\s*:"
+        r"^\s*#{1,6}\s+(?:\*\*|__)?(?:execution\s+)?status(?:\*\*|__)?(?:\s*:\s*.*)?\s*$"
+        r"|^\s*(?:[-*+]\s+)?(?:\*\*|__)?(?:execution\s+)?status(?:\*\*|__)?\s*:"
         r"|^\s*\|(?:[^|]*\|)*\s*(?:execution\s+)?status\s*\|"
         r")"
     )
