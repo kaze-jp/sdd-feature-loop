@@ -126,7 +126,7 @@ def validate_feature_template(root: Path) -> List[str]:
     progress_text = _read(root / "progress.md")
     if "| Status | Evidence |" in tests_text:
         errors.append("tests.md must not mix mutable execution results into approved design")
-    if re.search(r"\bstatus\b", tests_text, flags=re.IGNORECASE):
+    if re.search(r"(?im)(?:^|\|)\s*(?:execution\s+)?status\s*[:|]", tests_text):
         errors.append("tests.md must not own mutable execution status")
     if "- [ ]" in tasks_text or "- [x]" in tasks_text:
         errors.append("tasks.md must not mix mutable progress into approved design")

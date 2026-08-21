@@ -69,10 +69,32 @@ class ValidateSkillTests(unittest.TestCase):
         progress = (TEMPLATE_ROOT / "progress.md").read_text(encoding="utf-8")
 
         self.assertNotIn("| Status | Evidence |", tests_text)
-        self.assertNotIn("status", tests_text.lower())
         self.assertNotIn("- [ ]", tasks_text)
         self.assertIn("| Status | Evidence |", evidence)
         self.assertIn("| Task ID | Status |", progress)
+
+    def test_test_design_allows_domain_status_but_rejects_execution_status(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            copied = Path(directory) / "feature"
+            shutil.copytree(TEMPLATE_ROOT, copied)
+            tests_path = copied / "tests.md"
+            original = tests_path.read_text(encoding="utf-8")
+
+            tests_path.write_text(
+                original + "\n- Expected HTTP status code: 404\n",
+                encoding="utf-8",
+            )
+            self.assertFalse(
+                any("mutable execution status" in error for error in validate_feature_template(copied))
+            )
+
+            tests_path.write_text(
+                original + "\nExecution status: pass\n",
+                encoding="utf-8",
+            )
+            self.assertTrue(
+                any("mutable execution status" in error for error in validate_feature_template(copied))
+            )
 
     def test_approvals_record_each_core_artifact_without_self_reference(self) -> None:
         approvals = (TEMPLATE_ROOT / "reviews" / "approvals.md").read_text(
@@ -100,15 +122,30 @@ class ValidateSkillTests(unittest.TestCase):
 
     def test_behavioral_scenarios_record_baseline_and_application_results(self) -> None:
         scenarios = (ROOT / "tests" / "scenarios.md").read_text(encoding="utf-8")
+        expected_results = {
+            "Baseline without split-artifact guidance": "EXPECTED-FAIL",
+            "Split-artifact guidance": "PASS",
+            "Execution-state separation": "PASS",
+            "Legacy combined-record migration": "PASS",
+        }
 
-        for heading in (
-            "Baseline without split-artifact guidance",
-            "Split-artifact guidance",
-            "Execution-state separation",
-            "Legacy combined-record migration",
-        ):
+        self.assertNotIn("Pending", scenarios)
+        for heading, result in expected_results.items():
             with self.subTest(heading=heading):
-                self.assertIn(heading, scenarios)
+                start = scenarios.index(f"## {heading}")
+                next_heading = scenarios.find("\n## ", start + 4)
+                section = scenarios[start : next_heading if next_heading >= 0 else None]
+                for field in (
+                    "Run ID:",
+                    "Runner:",
+                    "Skill revision:",
+                    "Criterion:",
+                    "Prompt:",
+                    "Raw output excerpt:",
+                    "Evaluation:",
+                ):
+                    self.assertIn(field, section)
+                self.assertIn(f"Result: {result}", section)
 
     def test_template_validator_rejects_missing_exact_revision_field(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
